@@ -1515,6 +1515,446 @@ Object.assign(CK,{
 
 </script>
 <script>
+/* 応用問題の「まちがえた理由」解説（中学英語） */
+const XPLA={
+'be動詞（am / are / is）':[
+ {w:{'is':'主語は My father and my uncle の2人（複数）。is は1人・1つのときだよ。','am':'am は主語が I のときだけ使うよ。','be':'be は原形。現在の文では主語に合わせて am / are / is にするよ。'},
+  st:['主語が複数（A and B）→ are','I → am、you・複数 → are、それ以外の1人・1つ → is']},
+ {w:{'Are your brother a baseball player?':'your brother は1人なので Are ではなく Is。','Your brother is a baseball player?':'疑問文は be動詞を主語の前に出すよ。','Does your brother a baseball player?':'is がある文（be動詞の文）の疑問文に Does は使わないよ。'},
+  st:['be動詞の疑問文：be動詞を主語の前へ','your brother（単数）→ Is your brother 〜?']},
+ {w:{"this isn't":'答えの文では this を it に置きかえるよ。','I\'m not':'聞かれているのは自転車（this）。I では答えないよ。',"it doesn't":'Is 〜? の疑問文には is で答えるよ。does は使わない。'},
+  st:['Is this 〜? / Is that 〜? → it で答える','Yes, it is. / No, it isn\'t.']},
+ {w:{"I'm not hungry now.":'I\'m not は I am not の短縮形で、正しい文だよ。','This is my new pen.':'This は単数なので is で正しいよ。','They are in the library.':'They は複数なので are で正しいよ。'},
+  st:['Ken and Yumi（2人）→ 複数 → are','Ken and Yumi are from Osaka. が正しい']},
+ {w:{'Yes, she is.':'Where（どこ）と聞かれているので、Yes / No では答えないよ。','She is a teacher.':'職業ではなく、場所を聞かれているよ。','It is in the kitchen.':'your mother は人（女性）なので it ではなく she。'},
+  st:['Where 〜? → 場所を答える','your mother → she で受ける','She is in the kitchen.']}
+],
+'一般動詞':[
+ {w:{'plays':'主語は I なので s はつけないよ。s がつくのは3人称単数のとき。','am play':'play は一般動詞。be動詞 am といっしょには使わないよ。','playing':'playing だけでは文にならないよ。進行形なら am playing。'},
+  st:['主語 I ＋ 一般動詞の原形','I play the piano.']},
+ {w:{"We aren't study English every day.":'study は一般動詞。否定は aren\'t ではなく don\'t を使うよ。','We not study English every day.':'not だけでは否定文にならないよ。don\'t ＋ 原形。',"We doesn't study English every day.":'doesn\'t は主語が3人称単数のとき。We には don\'t。'},
+  st:['一般動詞の否定文：主語 ＋ don\'t（doesn\'t）＋ 動詞の原形','We → don\'t']},
+ {w:{'They walk to school.':'They ＋ 一般動詞 walk で正しい文だよ。','Do you have a dog?':'一般動詞の疑問文として正しいよ。',"We don't eat meat.":'一般動詞の否定文として正しいよ。'},
+  st:['like は一般動詞 → be動詞 am はいらない','I like music. が正しい'],tip:'be動詞と一般動詞は、ふつう1つの文にいっしょに使わないよ。'},
+ {w:{'Yes, I do.':'What（何を）と聞かれているので、Yes / No では答えないよ。','I am after dinner.':'「何をするか」を答えていないよ。','It is dinner.':'夕食のあとに何をするかを答えよう。'},
+  st:['What do you do 〜? → 「何をするか」を答える','I watch TV 〜. のように動詞を使って答える']},
+ {w:{'do':'do は文の最初（1番目）に来るよ。','have':'have は you のあと、3番目に来るよ。','any brothers':'any brothers は最後（4番目）に来るよ。'},
+  st:['一般動詞の疑問文：Do ＋ 主語 ＋ 動詞の原形 〜?','Do（1）you（2）have（3）any brothers（4）?']}
+],
+'can':[
+ {w:{'speaks':'can のあとは必ず原形。主語が3人称単数でも s はつけないよ。','spoke':'can のあとに過去形は来ないよ。原形。','speaking':'can のあとに ing 形は来ないよ。原形。'},
+  st:['can ＋ 動詞の原形','My grandmother can speak 〜.']},
+ {w:{'Yes, I do.':'Can 〜? の疑問文に do では答えないよ。',"No, you can't.":'「手伝ってくれる？」という依頼に「あなたはできない」は合わないよ。','Yes, you can.':'Can you 〜?（〜してくれる？）に you で答えると意味が合わないよ。'},
+  st:['Can you 〜? ＝「〜してくれますか」（依頼）','答え方：Sure. / OK. / All right. / Sorry, I can\'t.']},
+ {w:{"He doesn't can run fast.":'can の否定は can\'t（cannot）。doesn\'t といっしょには使わないよ。',"He can't runs fast.":'can\'t のあとも原形。runs ではなく run。','He not can run fast.':'not は can のあとにつけて cannot / can\'t にするよ。'},
+  st:['can の否定：can\'t（cannot）＋ 動詞の原形','He can\'t run fast.']},
+ {w:{'Do':'Do I open 〜? は「私は開けますか」で、許可を求める意味にならないよ。','Am':'Am I 〜? のあとに open（一般動詞の原形）は続かないよ。','Does':'Does は主語が3人称単数のとき。I には使わないよ。'},
+  st:['Can I 〜? ＝「〜してもいいですか」（許可）','答え方：Sure. / Of course. / Sorry, you can\'t.']},
+ {w:{'Yes, I can.':'What（何が）と聞かれているので、Yes / No では答えないよ。','I can do.':'何ができるのか、具体的に答えよう。','I can piano.':'can のあとには動詞が必要。play the piano。'},
+  st:['What can you do? → できることを答える','I can ＋ 動詞の原形 〜.']}
+],
+'疑問詞':[
+ {w:{'What':'What は「何」。By bike.（自転車で）は手段なので How。','Where':'Where は「どこ」。答えが場所になるよ。','When':'When は「いつ」。答えが時になるよ。'},
+  st:['手段・方法「どうやって」→ How','By bike. / By bus. / On foot.']},
+ {w:{'What':'What is your birthday? とは言わないよ。日付をたずねるのは When。','Where':'Where は場所をたずねるよ。','How':'How は様子や方法をたずねるよ。'},
+  st:['「いつ」→ When','When is your birthday? — It\'s June 5.']},
+ {w:{'What':'2つ（dogs or cats）から選ぶときは Which を使うよ。','Who':'Who は「だれ」。人をたずねるよ。','Whose':'Whose は「だれの」。持ち主をたずねるよ。'},
+  st:['2つ以上のものから「どちら」→ Which','Which do you like, A or B?']},
+ {w:{"It's 500 yen.":'それは値段（How much）の答えだよ。',"It's ten years old.":'それは年齢・古さ（How old）の答えだよ。',"It's five o'clock.":'それは時刻（What time）の答えだよ。'},
+  st:['How long → 長さ・期間','How much → 値段　How old → 年齢　How many → 数']},
+ {w:{'What':'What を使うなら What\'s the weather like? の形になるよ。この文の形なら How。','Which':'Which は「どちら」。天気には使わないよ。','Who':'Who は「だれ」。天気には使わないよ。'},
+  st:['天気をたずねる：How is the weather? / What\'s the weather like?','It\'s sunny. / It\'s rainy.']}
+],
+'前置詞':[
+ {w:{'on':'on は日付・曜日に使うよ。年には in。','at':'at は時刻（at seven）に使うよ。','by':'by は「〜までに」。年の前には in。'},
+  st:['in：年・月・季節（in 2012、in May）','on：日付・曜日（on May 3、on Sunday）','at：時刻（at seven）']},
+ {w:{'in':'in the morning は「午前中」。特定の日の朝（May 3 の朝）は on。','at':'at は時刻に使うよ。','for':'for は期間の長さに使うよ。'},
+  st:['ふつうの「朝に」→ in the morning','特定の日の朝 → on the morning of May 3']},
+ {w:{'since':'since は「〜から（ずっと）」で、始まった時点を表すよ（since 2020）。three years は期間なので for。','in':'in は年や月の前。期間の長さには for。','during':'during は「〜の間に」で、特定の期間名（during the summer）に使うよ。'},
+  st:['for ＋ 期間の長さ（for three years）','since ＋ 始まった時点（since 2020）']},
+ {w:{'until':'until は「〜まで（ずっと）」の継続。期限「〜までに」は by。','on':'on Friday は「金曜日に」で、「までに」の意味はないよ。','at':'at は時刻に使うよ。'},
+  st:['by：「〜までに」（期限）','until：「〜まで（ずっと）」（継続）']},
+ {w:{'between':'between は「（2つ）の間に」。','among':'among は「（3つ以上）の中で・間に」。','near by':'「〜の近くに」は near（near by の形にはしない）。「向かいに」は across from。'},
+  st:['across from 〜：〜の向かいに','next to 〜：〜のとなりに　near 〜：〜の近くに']}
+],
+'名詞の複数形と数':[
+ {w:{'student':'How many（いくつ）のあとは複数形にするよ。','a student':'How many のあとに a はつけないよ。複数形。','studentes':'student の複数形は s をつけるだけ。students。'},
+  st:['How many ＋ 名詞の複数形 〜?','How many students are there 〜?']},
+ {w:{'knifes':'knife は fe を ves に変えて knives。','knife':'three（3本）なので複数形にするよ。','knifs':'f(e) で終わる語は ves にするものが多いよ。'},
+  st:['f / fe で終わる語 → ves','knife → knives、leaf → leaves、wife → wives']},
+ {w:{'many':'How many は数。値段は How much。','old':'How old は年齢・古さ。','long':'How long は長さ・期間。'},
+  st:['値段 → How much is 〜?','It\'s 2,000 yen.']},
+ {w:{'I have some pens.':'pen は数えられる名詞で、some pens は正しいよ。','We have three classes today.':'class の複数形 classes で正しいよ。','She has two children.':'child の複数形 children で正しいよ。'},
+  st:['water は数えられない名詞 → two waters とは言わない','two glasses of water（コップ2杯の水）とする']},
+ {w:{'I have a apple and two egg.':'apple は母音（a）で始まるので an。eggs も複数形に。','I have an apple and two egg.':'two（2つ）なので egg を複数形 eggs にするよ。','I have apple and two eggs.':'1つのりんごには an をつけるよ。'},
+  st:['母音（a・i・u・e・o の音）で始まる語 → an（an apple）','2つ以上 → 複数形（two eggs）']}
+],
+'命令文':[
+ {w:{'Are':'命令文は動詞の原形で始めるよ。be動詞の原形は Be。','Do':'careful は形容詞。Do careful とは言わないよ。','Is':'命令文は原形で始める。Is ではなく Be。'},
+  st:['命令文：動詞の原形で始める','形容詞（careful など）の命令文 → Be 〜.']},
+ {w:{'Please not take pictures here.':'否定の命令文は Don\'t ＋ 原形。not だけではダメ。',"Don't please taking pictures here.":'Don\'t のあとは原形 take。taking ではないよ。',"Please doesn't take pictures here.":'命令文の否定は Don\'t。doesn\'t は使わないよ。'},
+  st:['否定の命令文：Don\'t ＋ 動詞の原形','ていねいに：Please don\'t 〜.（または Don\'t 〜, please.）']},
+ {w:{'Yes, I am.':'Let\'s 〜. に be動詞では答えないよ。','Yes, you do.':'Let\'s 〜.（〜しよう）には Yes, let\'s. で答えるよ。',"No, I don't.":'Let\'s 〜. に don\'t では答えないよ。断るなら No, let\'s not.'},
+  st:['Let\'s 〜.（〜しよう）','賛成：Yes, let\'s. / OK. / Sure.','反対：No, let\'s not.']},
+ {w:{'主語':'命令文には主語がないよ。名前のあとのコンマは呼びかけの合図。','目的語':'目的語は動詞のあとに来る「〜を」の語。ここでは your hands。','場所':'Ken は人の名前で、場所ではないよ。'},
+  st:['命令文の前（または後）の名前 ＋ コンマ → 呼びかけ','Ken, 〜.「ケン、〜しなさい」']},
+ {w:{'Open your textbook.':'動詞の原形で始まる命令文で正しいよ。','Please sit down.':'Please ＋ 原形の命令文で正しいよ。',"Let's sing together.":'Let\'s ＋ 原形で正しいよ。'},
+  st:['be動詞の否定の命令文：Don\'t be 〜.','Don\'t be noisy. が正しい（Don\'t is とは言わない）']}
+],
+'3人称単数現在（三単現）':[
+ {w:{'studys':'子音字 ＋ y で終わる語は、y を i に変えて es。','studyes':'y を i に変えるのを忘れているよ。studies。','studied':'studied は過去形。3人称単数現在形は studies。'},
+  st:['子音字 ＋ y → y を i に変えて es（study → studies）','母音字 ＋ y → そのまま s（play → plays）']},
+ {w:{'she is':'Does 〜? には does で答えるよ。is ではない。','Yuki does she':'答えの文は Yes, she does. の形。','she likes':'Yes, she does. のように does で答えるよ。'},
+  st:['Does ＋ 主語 ＋ 原形 〜?','Yes, 〜 does. / No, 〜 doesn\'t.']},
+ {w:{'go':'主語 My brother は3人称単数。go に es をつけるよ。','gos':'o で終わる語は es をつけて goes。','going':'going だけでは文にならないよ。'},
+  st:['3人称単数・現在 → 動詞に s / es','o・s・x・ch・sh で終わる語 → es（goes、watches）']},
+ {w:{'He has two cats.':'have の3単現 has で正しいよ。',"Tom doesn't play tennis.":'3人称単数の否定 doesn\'t ＋ 原形で正しいよ。','Does she cook?':'3人称単数の疑問文で正しいよ。'},
+  st:['Ms. Brown は3人称単数 → doesn\'t','Ms. Brown doesn\'t speak Japanese. が正しい']},
+ {w:{'My sister get up at six every morning.':'My sister は3人称単数なので gets。','My sister is get up at six every morning.':'get は一般動詞。is はいらないよ。','My sister getting up at six every morning.':'getting だけでは文にならないよ。'},
+  st:['My sister（3人称単数）＋ 現在の習慣 → gets','My sister gets up at six every morning.']}
+],
+'代名詞':[
+ {w:{'he':'know の目的語（〜を）なので目的格 him。','his':'his は「彼の」（所有格）。','he\'s':'he\'s は he is の短縮形だよ。'},
+  st:['動詞のあと（〜を・〜に）→ 目的格','he → him、she → her、they → them']},
+ {w:{'they':'名詞（shoes）の前は所有格。','them':'them は目的格（彼らを）。','theirs':'theirs は「彼らのもの」。名詞の前には置かないよ。'},
+  st:['名詞の前「〜の」→ 所有格：my、your、his、her、our、their']},
+ {w:{'my':'my のあとには名詞が必要。「私のもの」は mine。','me':'me は「私を・私に」（目的格）。','I':'I は主語（私は）。'},
+  st:['所有代名詞「〜のもの」：mine、yours、his、hers、ours、theirs']},
+ {w:{'Who':'Who は「だれ」。「だれの」は Whose。','Which':'Which は「どちら」。','What':'What は「何」。持ち主をたずねるのは Whose。'},
+  st:['「だれの〜」→ Whose ＋ 名詞','It\'s Ken\'s.（ケンのものです）']},
+ {w:{'Please call me Yuki.':'call のあとの me（目的格）で正しいよ。','That is our school.':'our（所有格）＋ 名詞で正しいよ。','This cap is hers.':'hers（彼女のもの）で正しいよ。'},
+  st:['前置詞（with、for など）のあとは目的格','with she → with her']}
+],
+'現在進行形':[
+ {w:{'swims':'Look!（見て！）は「今まさに〜している」場面。現在進行形にするよ。','swimming':'be動詞が抜けているよ。is swimming。','are swimming':'The dog は単数なので is。'},
+  st:['Look! / Listen! / now → 今していること → 現在進行形','be動詞（am / are / is）＋ 動詞の ing 形']},
+ {w:{'write':'I\'m（I am）のあとは ing 形。','writeing':'e で終わる語は e をとって ing。writing。','wrote':'wrote は過去形。I\'m のあとは ing 形。'},
+  st:['e で終わる語 → e をとって ing（write → writing、make → making）']},
+ {w:{'studies':'今していることなので、現在進行形 is studying。','study':'He のあとに原形 study は来ないよ。','studying':'be動詞が抜けているよ。is studying。'},
+  st:['now（今）のことを答える → 現在進行形','He is studying.']},
+ {w:{'She is cooking now.':'cook は動作なので進行形にできる。正しいよ。','They are running.':'run → running（n を重ねる）で正しいよ。','We are having lunch.':'have が「食べる」の意味のときは進行形にできる。正しいよ。'},
+  st:['know（知っている）、like、have（持っている）など状態を表す動詞は、ふつう進行形にしない','I know the answer. が正しい']},
+ {w:{"They don't watching TV now.":'進行形の否定は be動詞 ＋ not。don\'t は使わないよ。',"They aren't watch TV now.":'aren\'t のあとは ing 形。watching。','They not watching TV now.':'be動詞が抜けているよ。They aren\'t watching。'},
+  st:['現在進行形の否定：be動詞 ＋ not ＋ ing 形','They aren\'t watching TV now.']}
+],
+'不定詞（名詞的用法）':[
+ {w:{'be':'want のあとは to ＋ 原形。to が抜けているよ。','being':'want のあとは to ＋ 原形（want to be）。','to am':'to のあとは必ず原形。am の原形は be。'},
+  st:['want to ＋ 動詞の原形「〜したい」','want to be 〜「〜になりたい」']},
+ {w:{'play':'started のあとは to play（to ＋ 原形）。','played':'started のあとに過去形は続かないよ。','to played':'to のあとは原形。played ではなく play。'},
+  st:['start to ＋ 原形「〜し始める」','to のあとはいつも原形（過去の文でも）']},
+ {w:{'Yes, I want.':'What（何を）と聞かれているので Yes / No では答えないよ。','I want go to Hokkaido.':'want のあとの to が抜けているよ。','I wanted Hokkaido.':'want to ＋ 動詞で「〜したい」と答えよう。'},
+  st:['What do you want to do? → I want to ＋ 原形 〜.']},
+ {w:{'are':'To read books（本を読むこと）は1つのことなので単数扱い。','am':'am は主語が I のときだけ。','be':'現在の文なので、主語に合わせて is にするよ。'},
+  st:['To 〜（〜すること）が主語 → 単数扱い → is']},
+ {w:{'She wants to study abroad.':'want to ＋ 原形で正しいよ。','I like to cook.':'like to ＋ 原形で正しいよ。','He tried to swim.':'try to ＋ 原形で正しいよ。'},
+  st:['to のあとは原形','hope to see 〜 が正しい（to seeing は×）']}
+],
+'過去形（規則動詞）':[
+ {w:{'stoped':'短母音 ＋ 子音字で終わる語は、最後の字を重ねて ed。stopped。','stopt':'規則動詞の過去形は ed をつけるよ。','stopping':'stopping は ing 形。過去形は stopped。'},
+  st:['短母音 ＋ 子音字 → 子音字を重ねて ed（stop → stopped、plan → planned）']},
+ {w:{'visit':'last Sunday（この前の日曜日）なので過去形。','visits':'visits は現在形。過去のことなので visited。','am visiting':'last Sunday は過去。現在進行形にはしないよ。'},
+  st:['過去を表す語（yesterday、last 〜、〜 ago）→ 過去形','visit → visited']},
+ {w:{"don't":'Did 〜? には did / didn\'t で答えるよ。',"wasn't":'Did 〜? に be動詞では答えないよ。','watched':'答えは No, I didn\'t. の形。'},
+  st:['Did ＋ 主語 ＋ 原形 〜?','Yes, I did. / No, I didn\'t.']},
+ {w:{'I played tennis.':'規則動詞の過去形で正しいよ。',"He didn't call me.":'didn\'t ＋ 原形で正しいよ。','We lived in Tokyo.':'live → lived で正しいよ。'},
+  st:['Did の疑問文では動詞は原形','Did she clean her room? が正しい']},
+ {w:{'Yes, I did.':'What（何を）と聞かれているので Yes / No では答えないよ。','I study math.':'yesterday のことなので過去形 studied。','I am studying math.':'昨日のことなので過去形で答えるよ。'},
+  st:['What did you do 〜? → 過去形で、したことを答える','I studied math.']}
+],
+'過去形（不規則動詞）':[
+ {w:{'writed':'write は不規則動詞。過去形は wrote。','written':'written は過去分詞。過去形は wrote。','writes':'writes は3単現の現在形だよ。'},
+  st:['write - wrote - written（原形 - 過去形 - 過去分詞）']},
+ {w:{'buy':'last month（先月）なので過去形。','buyed':'buy は不規則動詞。過去形は bought。','brought':'brought は bring（持ってくる）の過去形。buy の過去形は bought。'},
+  st:['buy - bought（買った）','bring - brought（持ってきた）'],tip:'つづりが似ているので注意！'},
+ {w:{'go':'Where did you go? には過去形で答えるよ。','goed':'go は不規則動詞。過去形は went。','gone':'gone は過去分詞。過去形は went。'},
+  st:['go - went - gone']},
+ {w:{'get':'this morning（今朝）のことなので過去形 got。','getted':'get は不規則動詞。過去形は got。','gets':'gets は現在形だよ。'},
+  st:['get - got - got（gotten）']},
+ {w:{'He came home late.':'come の過去形 came で正しいよ。','We saw a rainbow.':'see の過去形 saw で正しいよ。','She made a cake.':'make の過去形 made で正しいよ。'},
+  st:['didn\'t のあとは原形','I didn\'t eat breakfast. が正しい（didn\'t ate は×）']}
+],
+'be動詞の過去と過去進行形':[
+ {w:{'is':'yesterday（昨日）なので過去形 was。','were':'It は単数なので was。','did':'cold は形容詞。be動詞が必要だよ。'},
+  st:['be動詞の過去形：am / is → was、are → were','It was cold yesterday.']},
+ {w:{'took':'What were you doing?（何をしていたか）には過去進行形で答えるのが自然。','am taking':'過去のことなので was taking。','were taking':'主語 I には was。'},
+  st:['過去進行形：was / were ＋ ing','I was taking a bath.']},
+ {w:{'cooks':'電話した「そのとき」していたことなので過去進行形。','is cooking':'過去のことなので was cooking。','cooked':'cooked だと「料理した（終わった）」。そのとき途中だったので was cooking。'},
+  st:['When 〜（過去）, 〜 was / were ＋ ing','「〜したとき、…していた」']},
+ {w:{'I was tired.':'I ＋ was で正しいよ。','They were busy.':'They ＋ were で正しいよ。','Was it rainy?':'Was ＋ it で正しいよ。'},
+  st:['We・You・They・複数 → were','We were at home last night. が正しい']},
+ {w:{'Did you sleeping then?':'過去進行形の疑問文は Were（Was）を主語の前に出すよ。','Was you sleeping then?':'you には were を使うよ。','Were you sleep then?':'Were you のあとは ing 形。'},
+  st:['過去進行形の疑問文：Was / Were ＋ 主語 ＋ ing 〜?','Were you sleeping then?']}
+],
+'There is / There are':[
+ {w:{'are':'milk は数えられない名詞なので単数扱い。is。','be':'現在の文なので is / are にするよ。','am':'There am とは言わないよ。'},
+  st:['There is ＋ 単数・数えられない名詞','There are ＋ 複数名詞']},
+ {w:{'there are':'疑問文なので are を there の前に出すよ。','is there':'students は複数なので are。','there is':'疑問文の語順と、複数の are に注意。'},
+  st:['How many ＋ 複数名詞 ＋ are there 〜?']},
+ {w:{'it is':'Is there 〜? には there で答えるよ。','there are':'Is there 〜? には there is で答えるよ。','it does':'Is there 〜? に does では答えないよ。'},
+  st:['Is there 〜? → Yes, there is. / No, there isn\'t.']},
+ {w:{'is':'ten years ago（10年前）なので過去形。','were':'a big tree は単数なので was。','are':'過去のことなので was。'},
+  st:['過去：There was ＋ 単数、There were ＋ 複数']},
+ {w:{'There is a cat on the bed.':'a cat（単数）に is で正しいよ。','There are two parks.':'two parks（複数）に are で正しいよ。','Are there any eggs?':'複数の eggs に Are で正しいよ。'},
+  st:['water は数えられない → a lot of がついても単数扱い','There is a lot of water 〜. が正しい']}
+],
+'未来を表す表現':[
+ {w:{'rains':'be going to のあとは原形。','rained':'be going to のあとは原形。過去形は来ないよ。','raining':'going to のあとは原形 rain。'},
+  st:['be going to ＋ 原形','雲の様子から「今にも雨がふりそう」→ be going to']},
+ {w:{'am going to':'電話が鳴って「その場で決めた」ことは will を使うよ。','was':'これからすることなので will。','do':'未来のことには will を使うよ。'},
+  st:['その場で決めたこと → will','前から予定していたこと → be going to']},
+ {w:{'Yes, I am.':'What（何を）と聞かれているので Yes / No では答えないよ。','I visited my aunt.':'これからの予定なので過去形ではないよ。','I visit my aunt yesterday.':'今週末の予定。yesterday とは合わないよ。'},
+  st:['What are you going to do? → I\'m going to ＋ 原形 〜.']},
+ {w:{"isn't":'Will 〜? には will / won\'t で答えるよ。',"doesn't":'Will 〜? に does では答えないよ。',"willn't":'will not の短縮形は won\'t。'},
+  st:['Will 〜? → Yes, 〜 will. / No, 〜 won\'t.','won\'t ＝ will not']},
+ {w:{'She will be fifteen next month.':'will ＋ be で正しいよ。','We are going to swim.':'be going to ＋ 原形で正しいよ。',"It won't snow.":'won\'t ＋ 原形で正しいよ。'},
+  st:['will のあとは原形','I will go to the library. が正しい（will going は×）']}
+],
+'SVOO・SVOC':[
+ {w:{'I':'tell のあとの「人」は目的格。I ではなく me。','my':'my は所有格。「私に」は me。','to me':'tell 人 物 の形では to はいらないよ。tell the way to me なら to が必要。'},
+  st:['tell ＋ 人（目的格）＋ 物','tell me the way（私に道を教える）']},
+ {w:{'to':'make は for を使うよ（make 物 for 人）。to を使うのは give、show、tell など。','at':'at では「〜のために」の意味にならないよ。','by':'by は「〜によって」。'},
+  st:['give / show / tell / send → 物 to 人','make / buy / cook → 物 for 人']},
+ {w:{'I':'makes のあとの「人」は目的格 me。','my':'my は所有格。目的格 me を使うよ。','mine':'mine は「私のもの」。'},
+  st:['make ＋ A（目的格）＋ B（形容詞）「A を B にする」','The song makes me happy.']},
+ {w:{'We call a sunflower it.':'call A B は「A を B と呼ぶ」。it が A、a sunflower が B。','It calls a sunflower.':'「花が呼ぶ」になってしまうよ。主語は We。','We are called it a sunflower.':'受け身にはしないよ。We call it 〜.'},
+  st:['call ＋ A ＋ B「A を B と呼ぶ」','We call it a sunflower.']},
+ {w:{'He showed some pictures me.':'物を先に書くなら to が必要（some pictures to me）。','He showed for me some pictures.':'show のあとに for は使わないよ。','He showed I some pictures.':'人は目的格 me。'},
+  st:['show ＋ 人 ＋ 物','または show ＋ 物 ＋ to ＋ 人']}
+],
+'接続詞':[
+ {w:{'but':'but は「しかし」。夏が好きな理由を続けるので because。','or':'or は「または」。','if':'if は「もし〜なら」。'},
+  st:['because 〜「〜なので」（理由）']},
+ {w:{'and':'命令文 ＋ and は「そうすれば」。ここは「急がないとバスに乗りおくれる」なので or。','but':'but は「しかし」。','so':'so は「だから」。'},
+  st:['命令文 ＋ and 〜「そうすれば〜」','命令文 ＋ or 〜「さもないと〜」']},
+ {w:{'what':'what は「何」。「〜ということ」は that。','because':'because は「〜なので」。','when':'when は「〜するとき」。'},
+  st:['know / think / hope ＋ that ＋ 文「〜ということを知っている・思う」']},
+ {w:{'get':'後ろの was reading が過去なので、got にそろえるよ。','will get':'過去のできごとなので will は使わないよ。','getting':'when のあとは主語 ＋ 動詞の形。I got。'},
+  st:['過去の文 → when の中も過去形','When I got home, 〜.']},
+ {w:{'will be':'if の中は、未来のことでも現在形で表すよ。','were':'tomorrow のことなので過去形は使わないよ（ここでは現在形）。','be':'主語 you に合わせて are。'},
+  st:['if（もし〜なら）・when（〜するとき）の中は、未来のことでも現在形']}
+]
+};
+
+Object.assign(XPLA,{
+'不定詞（副詞的・形容詞的用法）':[
+ {w:{'catch':'「〜するために」は to ＋ 原形。to が抜けているよ。','catching':'目的を表すときは ing 形ではなく to ＋ 原形。','for catch':'「〜するために」に for ＋ 原形は使わないよ。to catch。'},
+  st:['目的「〜するために」→ to ＋ 原形（副詞的用法）']},
+ {w:{'visit':'名詞（places）を後ろから説明するときは to ＋ 原形。','visiting':'visiting places だと「訪れている場所」になってしまうよ。','visited':'visited だと「訪れられた場所」。ここは「訪れるべき場所」。'},
+  st:['名詞 ＋ to ＋ 原形「〜するための・〜すべき」（形容詞的用法）','places to visit「訪れるべき場所」']},
+ {w:{'hear':'感情の原因「〜して」は to ＋ 原形。to が抜けているよ。','hearing':'be surprised のあとの「〜して」は to hear。','heard':'過去形ではなく to ＋ 原形。'},
+  st:['感情（glad・sad・surprised）＋ to ＋ 原形「〜して…」']},
+ {w:{'watch':'time を後ろから説明するので to watch。','watching':'「テレビを見る時間」は time to watch。','watched':'過去形では time を説明できないよ。'},
+  st:['time to 〜「〜する時間」（形容詞的用法）']},
+ {w:{'I want to see you.':'want の目的語「〜すること」（名詞的用法）だよ。','I have a lot of work to do.':'work を説明する「するべき仕事」（形容詞的用法）だよ。','To swim is fun.':'主語「泳ぐこと」（名詞的用法）だよ。'},
+  st:['to buy は「買うために」＝目的（副詞的用法）','came here to see me も「会うために」＝目的']}
+],
+'助動詞':[
+ {w:{'must to':'must のあとは原形。to はいらないよ。','have':'have だけでは「〜しなければならない」にならないよ。have to be。','musts':'助動詞に s はつかないよ。'},
+  st:['must ＋ 動詞の原形「〜しなければならない」']},
+ {w:{'must not':'must not は「〜してはいけない」（禁止）。ここは「しなくてよい」。',"can't":'can\'t は「できない」。',"aren't":'Do I have to 〜? に be動詞では答えないよ。'},
+  st:['don\'t have to「〜しなくてよい」','must not「〜してはいけない」'],tip:'意味がまったく違うので注意！'},
+ {w:{'Must':'Must I 〜? は「〜しなければなりませんか」。','Will':'Will I 〜? では許可を求める意味にならないよ。','Should':'Should I 〜? は「〜すべきですか」。'},
+  st:['May I 〜? ＝「〜してもよいですか」（ていねいな許可）']},
+ {w:{"Yes, let's.":'Yes, let\'s. は Let\'s 〜. / Shall we 〜? への答えだよ。','Yes, I shall.':'Shall I 〜? に I shall では答えないよ。',"No, I don't.":'Shall I 〜? に don\'t では答えないよ。'},
+  st:['Shall I 〜?（〜しましょうか）→ Yes, please. / No, thank you.','Shall we 〜?（〜しましょうか）→ Yes, let\'s.']},
+ {w:{'got up':'had to のあとは原形。','gets up':'had to のあとは原形。s はつけないよ。','getting up':'had to のあとは原形。ing 形は来ないよ。'},
+  st:['had to ＋ 原形「〜しなければならなかった」']}
+],
+'動名詞':[
+ {w:{'to talk':'stop to talk だと「話すために立ち止まる」になるよ。','talk':'stop のあとに原形は来ないよ。','talked':'stop のあとに過去形は来ないよ。'},
+  st:['stop ＋ 動名詞「〜するのをやめる」','stop ＋ to 〜「〜するために立ち止まる」']},
+ {w:{'help':'前置詞 for のあとに原形は来ないよ。','to help':'前置詞のあとに不定詞は来ないよ。','helped':'前置詞のあとは動名詞。'},
+  st:['前置詞（for・of・at・about など）＋ 動名詞']},
+ {w:{'go':'How about のあとは動名詞（about は前置詞）。','to go':'How about のあとに不定詞は来ないよ。','went':'How about のあとは動名詞。'},
+  st:['How about ＋ 〜ing?「〜するのはどう？」']},
+ {w:{'collect':'is のあとに原形は置けないよ。「集めること」は collecting。','collects':'is collects とは言わないよ。','collected':'is collected だと「集められる」（受け身）になるよ。'},
+  st:['動名詞「〜すること」は be動詞のあとの補語にもなる']},
+ {w:{'I finished cleaning my room.':'finish ＋ 動名詞で正しいよ。','She likes reading.':'like ＋ 動名詞で正しいよ。','Swimming is fun.':'動名詞が主語で正しいよ。'},
+  st:['enjoy・finish・stop ＋ 動名詞（to 〜 は×）','I enjoyed talking with you. が正しい']}
+],
+'不定詞のいろいろな形':[
+ {w:{'of':'of を使うのは kind・nice など人の性質を表す語のとき。important には for。','to':'It is 〜 to us to … とは言わないよ。','with':'with では「〜にとって」の意味にならないよ。'},
+  st:['It is 〜 for 人 to …「人にとって…することは〜だ」']},
+ {w:{'for':'what for say とは言わないよ。','that':'what that say とは言わないよ。','do':'what do say とは言わないよ。'},
+  st:['what to 〜「何を〜すべきか」']},
+ {w:{'what':'what to get to 〜 とは言わないよ。行き方は how。','which':'which は「どちら」。','who':'who は「だれ」。'},
+  st:['how to 〜「〜のしかた」','how to get to 〜「〜への行き方」']},
+ {w:{'It is easy read this book.':'easy のあとに to が必要。','It reads this book easy.':'「それがこの本を読む」になってしまうよ。','It is easy for read this book.':'for のあとは人。動詞には to をつけるよ。'},
+  st:['It is 〜 to ＋ 原形「…することは〜だ」']},
+ {w:{'バスに乗りたくない':'want は使われていないよ。','どのバスも知らない':'which bus to take は「どのバスに乗ればよいか」。','バスの乗り方がわからない':'乗り方なら how to take a bus。'},
+  st:['which ＋ 名詞 ＋ to 〜「どの…を〜すればよいか」']}
+],
+'比較（比較級・最上級）':[
+ {w:{'expensiver':'長い語は er ではなく more をつけるよ。','most expensive':'than があるので比較級。','expensive':'than があるので比較級 more expensive。'},
+  st:['長い語の比較級：more ＋ 原級','比較級 ＋ than「〜より」']},
+ {w:{'higher':'the と in Japan があるので最上級。','high':'「一番高い」は最上級 highest。','most high':'high は短い語なので est をつけるよ。'},
+  st:['the ＋ 最上級 ＋ in / of 〜「〜の中で一番…」']},
+ {w:{'good':'2つを比べているので比較級。','best':'2つ（this or that）を比べるときは比較級。','more good':'good の比較級は better（不規則）。'},
+  st:['good / well - better - best']},
+ {w:{'player':'one of the のあとは複数形。','playing':'one of the best のあとは名詞の複数形。','play':'名詞の複数形 players が必要。'},
+  st:['one of the ＋ 最上級 ＋ 複数名詞「最も〜な…の1つ（1人）」']},
+ {w:{'This book is very more interesting than that one.':'比較級を強めるのは very ではなく much。','This book is much interesting than that one.':'than があるので more interesting。','This book is more much interesting than that one.':'much は more の前に置くよ。'},
+  st:['much ＋ 比較級「ずっと〜」']}
+],
+'as 〜 as と比較の疑問文':[
+ {w:{'bigger':'as 〜 as の間は原級。','biggest':'as 〜 as の間は原級。','more big':'as 〜 as の間は原級 big。'},
+  st:['twice as ＋ 原級 ＋ as「〜の2倍…」']},
+ {w:{'faster':'as 〜 as の間は原級。','fastest':'as 〜 as の間は原級。','more fast':'as 〜 as の間は原級 fast。'},
+  st:['as ＋ 原級 ＋ as「〜と同じくらい…」']},
+ {w:{'better tea':'better は最後に置くよ。I like tea better.','the tea best':'2つから選ぶので best ではなく better。','teas':'ここでは tea は数えないよ。'},
+  st:['Which do you like better, A or B? → I like A better.']},
+ {w:{'I am taller than my brother.':'「兄ほど高くない」のだから、背が高いのは兄。','My brother is as tall as I.':'それだと「同じくらい」になってしまうよ。','I am the tallest.':'「一番」とは言っていないよ。'},
+  st:['not as 〜 as …「…ほど〜ない」','→ … のほうが〜']},
+ {w:{'ケンはクラスで一番背が低い':'tall なので「高い」の話だよ。','ケンはクラスの他の生徒と同じ背の高さだ':'No other（他のだれも…ない）なので「同じ」ではないよ。','クラスに背の高い生徒はいない':'ケンほど高い生徒がいない、という意味だよ。'},
+  st:['No other ＋ 名詞 ＋ as 〜 as A「A ほど〜なものはない」＝A が一番〜']}
+],
+'受け身':[
+ {w:{'build':'was のあとは過去分詞。','building':'was building だと「建てていた」になるよ。','builds':'was builds とは言わないよ。'},
+  st:['受け身：be動詞 ＋ 過去分詞','build - built - built']},
+ {w:{'speak':'受け身なので過去分詞 spoken。','spoke':'spoke は過去形。過去分詞は spoken。','speaking':'Is English speaking? だと「英語が話している」になるよ。'},
+  st:['受け身の疑問文：be動詞 ＋ 主語 ＋ 過去分詞 〜?','speak - spoke - spoken']},
+ {w:{'broke':'窓は「割られた」ので受け身。','is broken':'yesterday なので過去 was。','was broke':'broke は過去形。過去分詞は broken。'},
+  st:['過去の受け身：was / were ＋ 過去分詞','break - broke - broken']},
+ {w:{'This song is known by young people to.':'語順がおかしいよ。be known to 〜。','This song knows young people.':'「この歌が若者を知っている」になってしまうよ。','This song is know to young people.':'is のあとは過去分詞 known。'},
+  st:['be known to 〜「〜に知られている」（by ではなく to）']},
+ {w:{'The room cleaned by them.':'be動詞が抜けているよ。','The room is cleaned by they.':'過去なので was。by のあとは目的格 them。','The room was clean by them.':'clean は過去分詞にして cleaned。'},
+  st:['受け身への書きかえ：目的語を主語に → be動詞 ＋ 過去分詞 ＋ by ＋ 目的格']}
+],
+'現在完了（経験）':[
+ {w:{'gone':'have gone to は「行ってしまった（今いない）」。経験は have been to。','went':'have のあとは過去分詞。','go':'have のあとは過去分詞。'},
+  st:['have been to 〜「〜へ行ったことがある」（経験）']},
+ {w:{"didn't":'Have 〜? には have / haven\'t で答えるよ。',"don't":'Have 〜? には have / haven\'t で答えるよ。',"wasn't":'Have 〜? に be動詞では答えないよ。'},
+  st:['Have you ever 〜? → Yes, I have. / No, I haven\'t.']},
+ {w:{'ever':'ever は疑問文で「今までに」。「一度もない」は never。','yet':'yet は完了用法の「まだ・もう」。','already':'already は「すでに」。'},
+  st:['never「一度も〜ない」（経験の否定）']},
+ {w:{'I have visited Kyoto twice.':'回数（twice）といっしょに使えるよ。正しい。','Have you ever eaten natto?':'経験の疑問文で正しいよ。','He has never been abroad.':'経験の否定で正しいよ。'},
+  st:['last year・yesterday・〜 ago は現在完了と使えない','→ I visited Kyoto last year.（過去形）']},
+ {w:{'This is the most interesting book I have never read.':'never だと「読んだことがない」になるよ。ever。','This is more interesting book I ever read.':'「一番」なので the most。have ever read。','This is the most interesting book I have ever reading.':'have のあとは過去分詞 read。'},
+  st:['the ＋ 最上級 ＋ 名詞 ＋ I have ever ＋ 過去分詞「今まで〜した中で一番…」']}
+],
+'現在完了（完了）':[
+ {w:{'already':'already はふつう肯定文。疑問文の「もう」は yet。','just':'just は「ちょうど」。肯定文で have と過去分詞の間に置くよ。','ever':'ever は経験「今までに」。'},
+  st:['疑問文の「もう」→ yet（文の最後）','肯定文の「もう・すでに」→ already']},
+ {w:{'leave':'has のあとは過去分詞。','leaving':'has のあとは過去分詞。','leaved':'leave は不規則動詞。過去分詞は left。'},
+  st:['leave - left - left']},
+ {w:{'ate':'ate は過去形。have のあとは過去分詞 eaten。','eat':'have のあとは過去分詞。','eating':'have のあとは過去分詞。'},
+  st:['eat - ate - eaten']},
+ {w:{'彼はロンドンに行ったことがある':'経験なら has been to London。','彼はロンドンに行くつもりだ':'未来の意味ではないよ。','彼はロンドンから帰ってきた':'gone は「行ってしまった」。帰ってきてはいないよ。'},
+  st:['have gone to「行ってしまった（今いない）」','have been to「行ったことがある」']},
+ {w:{"I haven't seen the movie already.":'否定文の「まだ」は yet。already は使わないよ。',"I didn't see the movie yet.":'「まだ〜していない」は現在完了 haven\'t seen。',"I haven't saw the movie yet.":'saw は過去形。過去分詞は seen。'},
+  st:['haven\'t ＋ 過去分詞 〜 yet「まだ〜していない」']}
+],
+'現在完了（継続）と現在完了進行形':[
+ {w:{'for':'for のあとは期間（for ten years）。文が続くときは since。','when':'when は「〜するとき」。継続の起点には since。','from':'現在完了の「〜から」は since。from は使わないよ。'},
+  st:['since ＋ 起点（語・文）「〜から（ずっと）」']},
+ {w:{'Since':'ten years は期間なので For。','In':'In ten years は「10年後」。','During':'during は特定の期間名に使うよ。'},
+  st:['How long 〜? → For ＋ 期間 / Since ＋ 起点']},
+ {w:{'wait':'has been のあとは ing 形。','waited':'has been waited とは言わないよ。','waits':'has been のあとは ing 形。'},
+  st:['現在完了進行形：have / has been ＋ ing「ずっと〜し続けている」']},
+ {w:{'I have lived here since 2020.':'継続の現在完了で正しいよ。','It has been raining since morning.':'現在完了進行形で正しいよ。','We have been friends for years.':'状態の継続で正しいよ。'},
+  st:['since 〜（〜から今まで）→ 現在完了','I have lived（have been living）here since 2020.']},
+ {w:{'先週は寒かった':'それなら It was cold last week.（過去形）。','先週から寒くなるだろう':'未来の意味ではないよ。','先週だけ寒くない':'has been cold は「ずっと寒い」。'},
+  st:['have / has been ＋ 形容詞 ＋ since 〜「〜からずっと…だ」']}
+],
+'不定詞（want 人 to 〜 など）':[
+ {w:{'become':'want 人 のあとは to ＋ 原形。','becoming':'want 人 のあとは to ＋ 原形。','became':'want 人 のあとは to ＋ 原形。'},
+  st:['want ＋ 人 ＋ to ＋ 原形「人に〜してほしい」']},
+ {w:{'close':'ask 人 のあとは to ＋ 原形。','closing':'ask 人 のあとは to ＋ 原形。','closed':'ask 人 のあとは to ＋ 原形。'},
+  st:['ask ＋ 人 ＋ to 〜「人に〜するように頼む」']},
+ {w:{'run':'not のあとは to ＋ 原形（not to run）。','running':'not のあとは to ＋ 原形。','ran':'not のあとは to ＋ 原形。'},
+  st:['tell ＋ 人 ＋ not to 〜「人に〜しないように言う」','not は to の前']},
+ {w:{'I want you help me.':'you のあとに to が必要。','I want to you help me.':'to は you のあと、動詞の前に置くよ。','I want that you help me.':'want のあとに that 節は使わないよ。'},
+  st:['want ＋ 人 ＋ to ＋ 原形']},
+ {w:{'He told me to wait.':'tell 人 to 〜 で正しいよ。','I want her to come.':'want 人 to 〜 で正しいよ。','They asked us to sing.':'ask 人 to 〜 で正しいよ。'},
+  st:['ask ＋ 人 ＋ to ＋ 原形','She asked me to carry the box. が正しい']}
+],
+'原形不定詞':[
+ {w:{'to know':'let 人 のあとは原形。to はいらないよ。','knowing':'let 人 のあとは原形。','knows':'let 人 のあとは原形。'},
+  st:['let ＋ 人 ＋ 原形「人に〜させる」']},
+ {w:{'to clean':'make 人 のあとは原形。to はいらないよ。','cleaning':'make 人 のあとは原形。','cleaned':'make 人 のあとは原形。'},
+  st:['make ＋ 人 ＋ 原形「人に（むりやり）〜させる」']},
+ {w:{'did':'help 人 のあとは原形。','doing':'help 人 のあとは原形。','does':'help 人 のあとは原形。'},
+  st:['help ＋ 人 ＋ 原形「人が〜するのを手伝う」']},
+ {w:{'knew':'let me のあとは原形。','knowing':'let me のあとは原形。','to knowing':'let me のあとは原形。to はいらないよ。'},
+  st:['Let me know.「知らせてね」']},
+ {w:{'Let me try.':'let ＋ 人 ＋ 原形で正しいよ。','I helped her cook.':'help ＋ 人 ＋ 原形で正しいよ。','My father let me use his PC.':'let ＋ 人 ＋ 原形で正しいよ。'},
+  st:['make ＋ 人 ＋ 原形（to は×）','The movie made me cry. が正しい']}
+],
+'間接疑問文':[
+ {w:{'does she live':'文の中に入ると疑問文の語順にはしないよ。','lives she':'主語 ＋ 動詞の順にするよ。','she live':'she は3人称単数なので lives。'},
+  st:['間接疑問：疑問詞 ＋ 主語 ＋ 動詞','Where does she live? → where she lives']},
+ {w:{'is it':'間接疑問は主語 ＋ 動詞の順。it is。','it':'動詞 is が抜けているよ。','be it':'主語 ＋ 動詞の順で it is。'},
+  st:['What time is it? → what time it is']},
+ {w:{'did write':'who が主語なので did はいらないよ。','writing':'動詞の過去形 wrote が必要。','writes did':'語順も形もおかしいよ。'},
+  st:['疑問詞が主語のとき → 疑問詞 ＋ 動詞（語順はそのまま）']},
+ {w:{'was he':'間接疑問は主語 ＋ 動詞の順。','he did':'angry は形容詞なので be動詞 was が必要。','did he':'語順も動詞もちがうよ。he was。'},
+  st:['Why was he angry? → why he was angry']},
+ {w:{'Do you know when did he come to Japan?':'間接疑問では did を使わないよ。','Do you know when he come to Japan?':'過去なので came にするよ。','Do you know he came to Japan when?':'疑問詞 when は節の最初に置くよ。'},
+  st:['When did he come? → when he came（did が消えて過去形に）']}
+],
+'分詞の後置修飾':[
+ {w:{'sat':'「座っている」は現在分詞 sitting。','sits':'名詞の後ろに直接 sits は置けないよ。','to sitting':'to のあとに ing 形は来ないよ。'},
+  st:['名詞 ＋ 現在分詞（〜ing）＋ 語句「〜している…」']},
+ {w:{'writing':'本は「書かれた」もの。過去分詞 written。','wrote':'名詞の後ろに過去形は置けないよ。','writes':'名詞の後ろに直接 writes は置けないよ。'},
+  st:['名詞 ＋ 過去分詞 ＋ 語句「〜された…」']},
+ {w:{'speaking':'言語は「話される」もの。過去分詞 spoken。','speaks':'名詞の後ろに直接 speaks は置けないよ。','spoke':'spoke は過去形。過去分詞は spoken。'},
+  st:['the language spoken in 〜「〜で話されている言語」']},
+ {w:{'flown':'flown は「飛ばされた」。鳥は「飛んでいる」ので flying。','flies':'名詞の前に flies は置けないよ。','flew':'名詞の前に過去形は置けないよ。'},
+  st:['分詞1語だけ → 名詞の前（a flying bird）','語句がつく → 名詞の後ろ（a bird flying in the sky）']},
+ {w:{'The man standing there is my uncle.':'「そこに立っている男性」で正しいよ。','I have a car made in Japan.':'「日本で作られた車」で正しいよ。','Look at the running dog.':'「走っている犬」で正しいよ。'},
+  st:['絵は「かかれた」もの → 過去分詞 painted','This is a picture painted by my sister.']}
+],
+'関係代名詞（主格）':[
+ {w:{'which':'which は先行詞が「もの・動物」のとき。friend は人なので who。','what':'what は先行詞をとらないよ。','he':'he では2つの文をつなげないよ。'},
+  st:['先行詞が人 → who（that）','先行詞がもの・動物 → which（that）']},
+ {w:{'who':'train はものなので who は使わないよ。','what':'what は先行詞をとらないよ。','where':'where は場所を表す関係副詞。主語になれないよ。'},
+  st:['もの ＋ which / that ＋ 動詞']},
+ {w:{'are playing':'先行詞 The girl は単数なので is。','play':'The girl は3人称単数なので plays（ここは進行形 is playing）。','playing are':'語順がちがうよ。'},
+  st:['主格の関係代名詞のあとの動詞は、先行詞に合わせる']},
+ {w:{'This is a house who was built 100 years ago.':'house はものなので which。','This is a house which built 100 years ago.':'家は「建てられた」ので受け身 was built。','This is a house was built which 100 years ago.':'which は先行詞のすぐあとに置くよ。'},
+  st:['もの ＋ which ＋ was ＋ 過去分詞']},
+ {w:{'I':'関係代名詞は直前の名詞を説明するよ。','five languages':'five languages は who のまとまりの中の語。','know':'know は動詞。説明されるのは名詞。'},
+  st:['who 〜 は直前の名詞（先行詞）を説明する','a man who can speak 〜「〜を話せる男性」']}
+],
+'関係代名詞（目的格）と接触節':[
+ {w:{'who':'book はものなので who は使わないよ。','what':'what は先行詞をとらないよ。','it':'it では2つの文をつなげないよ。'},
+  st:['もの ＋ which / that ＋ 主語 ＋ 動詞（目的格）']},
+ {w:{'meet':'過去のことなので met。','meeting':'I のあとに ing 形だけでは文にならないよ。','was met':'I was met だと「私が会われた」になるよ。'},
+  st:['接触節：名詞 ＋ 主語 ＋ 動詞','the boy I met「私が会った少年」']},
+ {w:{'who':'bag はものなので who は使わないよ。','what':'what は先行詞をとらないよ。','where':'look for の目的語が抜けているので where ではなく which。'},
+  st:['look for 〜 の 〜 が先行詞 → 目的格 which / that']},
+ {w:{'I have a dog that runs fast.':'that のあとに動詞 runs → 主格。省略できないよ。','The man who lives here is kind.':'who のあとに動詞 → 主格。省略できないよ。','This is a bus which goes to Nara.':'which のあとに動詞 → 主格。省略できないよ。'},
+  st:['関係代名詞のあとに「主語 ＋ 動詞」→ 目的格 → 省略できる','関係代名詞のあとにすぐ動詞 → 主格 → 省略できない']},
+ {w:{'She is the singer who I have wanted to meet her.':'meet の目的語は先行詞 the singer。her を重ねないよ。','She is the singer I have wanted to meet her.':'her が重なっているよ。','She is singer the I have wanted to meet.':'the は singer の前。'},
+  st:['目的格の関係代名詞・接触節では、元の目的語は消える']}
+],
+'仮定法':[
+ {w:{'have':'現実ではない仮定なので過去形 had。','will have':'If の中に will は使わないよ。','having':'If のあとは主語 ＋ 動詞（過去形）。'},
+  st:['仮定法過去：If ＋ 主語 ＋ 過去形 〜, 主語 ＋ would / could ＋ 原形']},
+ {w:{'will':'仮定法なので would。','is':'is help とは言わないよ。','does':'does help だと現実のことになるよ。'},
+  st:['仮定法の結論 → would / could ＋ 原形']},
+ {w:{'am':'I wish のあとは過去形。be動詞は were。','will be':'I wish のあとは過去形。','be':'I wish のあとは過去形 were。'},
+  st:['I wish ＋ 主語 ＋ 過去形「〜ならいいのに」','be動詞はふつう were']},
+ {w:{'今日は日曜日だ':'I wish は現実ではない願望。日曜日ではないよ。','今日は日曜日だった':'were は過去形だけど、意味は「今」の願望。','今日は日曜日になるだろう':'未来の予想ではないよ。'},
+  st:['I wish 〜 were …「〜が…ならいいのに」（今の現実とちがう）']},
+ {w:{'If I can speak English well, I will work abroad.':'それは現実にありうる条件。仮定法は過去形。','If I could speak English well, I will work abroad.':'結論も would にそろえるよ。','If I speak English well, I would work abroad.':'If の中も過去形 could。'},
+  st:['If ＋ could 〜, would ＋ 原形']}
+],
+'聞き取りチャレンジ':[
+ {w:{'毎日2時間英語を勉強する':'studied（過去形）と yesterday。毎日ではないよ。','明日英語のテストがある':'test という語は出てこないよ。','英語が苦手だ':'苦手とは言っていないよ。'},
+  st:['studied → 過去','for two hours → 2時間','yesterday → 昨日']},
+ {w:{'I am fine, thank you.':'How are you? への答えだよ。','It is ten o\'clock.':'What time is it? への答えだよ。','I like pizza.':'What do you like? への答えだよ。'},
+  st:['When is your birthday? → 誕生日（月・日）を答える']},
+ {w:{'画面を消す':'Click（クリックする）と言っているよ。','赤いペンを使う':'pen ではなく button。','ボタンをさがす':'さがすではなく click。'},
+  st:['Click the red button.「赤いボタンをクリックして」']},
+ {w:{'鳥を飼っている':'If I were a bird「もし鳥だったら」。飼っているのではないよ。','日本に飛行機で行く':'飛行機ではなく、鳥になって飛ぶという仮定。','鳥を見に日本に行く':'鳥を見に行く話ではないよ。'},
+  st:['If I were 〜, I would …「もし〜だったら…するのに」']},
+ {w:{'2時間後に話す':'have been talking は「ずっと話している」。','2時間前に話した':'それなら talked two hours ago。','2回話したことがある':'two times ではなく for two hours（2時間）。'},
+  st:['have been ＋ ing ＋ for 〜「〜の間ずっと…している」']}
+]
+});
+</script>
+<script>
 /* ===================== 図（SVG） ===================== */
 const FIG=(()=>{
  const W='viewBox="0 0 320 180" class="fig" role="img"';
@@ -1762,7 +2202,7 @@ function check(){Q.state='done';const {q,opts,u}=Q.cur,it=Q.items[Q.k];const ok=
   if(v===q[1])o.classList.add('ok');else if(+o.dataset.n===Q.sel)o.classList.add('ng')});
  const f=document.getElementById('qFoot');f.className='qfoot '+(ok?'good':'bad');
  document.getElementById('fbh').innerHTML=ok?IC.check+'正解':IC.x+'不正解';
- const XP=(typeof XPL!=='undefined'&&XPL[u.t]&&it.j<u.nb)?XPL[u.t][it.j]:null,mine=opts[Q.sel],br=t=>fmt(t).replace(/\n/g,'<br>');
+ const XP=(typeof XPL!=='undefined'&&XPL[u.t]&&it.j<u.nb)?XPL[u.t][it.j]:((typeof XPLA!=='undefined'&&XPLA[u.t]&&it.j>=u.nb&&XPLA[u.t][it.j-u.nb])||null),mine=opts[Q.sel],br=t=>fmt(t).replace(/\n/g,'<br>');
  document.getElementById('fbx').innerHTML=ok?fmt(q[3]):(XP?`<div class="why"><span class="whyh">えらんだ「${fmt(mine)}」</span>${br((XP.w&&XP.w[mine])||q[3])}</div><div class="ans">正解：<b>${fmt(q[1])}</b></div><div class="sth">こう考えよう</div>`+(XP.calc?`<div class="calc">${XP.calc.map((x,k)=>/[ぁ-んァ-ヶ一-龯]/.test(x.replace(/[（(][^）)]*[）)]$/,''))?`<div class="cnt">${k?'↓ ':''}${fmt(x)}</div>`:`<div class="ceq">${fmt(x)}</div>`).join('')}</div>`:'')+(XP.st?`<ol class="steps">${XP.st.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol>`:'')+(XP.tip?`<div class="tip">${fmt(XP.tip)}</div>`:''):`正解：<b>${fmt(q[1])}</b><br>`+fmt(q[3]));
  const b=document.getElementById('qBtn');b.className='btn pri';b.textContent='つぎへ';
  if(ok){Q.ok++;Q.combo++;Q.best=Math.max(Q.best,Q.combo);REV=REV.filter(x=>x!==id);sfx('ok',Q.combo)}
